@@ -25,135 +25,71 @@ const deviceProblems = {
 const solutions = {
   slow: {
     title: "Computer is running slowly",
-    steps: [
-      "Close programs you are not using.",
-      "Restart your computer.",
-      "Check available storage.",
-      "Install system updates."
-    ]
+    steps: ["Close unused programs.", "Restart your computer.", "Check available storage.", "Install system updates."]
   },
   internet: {
     title: "Internet connection problem",
-    steps: [
-      "Check if Wi-Fi is switched on.",
-      "Restart your router.",
-      "Reconnect to your Wi-Fi.",
-      "Test another device."
-    ]
+    steps: ["Check Wi-Fi.", "Restart your router.", "Reconnect to Wi-Fi.", "Test another device."]
   },
   startup: {
     title: "Computer won't start",
-    steps: [
-      "Check the power cable.",
-      "Make sure the power outlet works.",
-      "Disconnect unnecessary accessories.",
-      "Ask a technician if the problem continues."
-    ]
+    steps: ["Check the power cable.", "Test another power outlet.", "Disconnect unnecessary accessories.", "Contact a technician if needed."]
   },
   overheating: {
     title: "Computer is overheating",
-    steps: [
-      "Place it on a hard, flat surface.",
-      "Keep ventilation openings clear.",
-      "Close demanding programs.",
-      "Get it checked if overheating continues."
-    ]
+    steps: ["Use a hard, flat surface.", "Keep ventilation openings clear.", "Close demanding programs.", "Contact a technician if it continues."]
   },
   sound: {
     title: "No sound",
-    steps: [
-      "Check the volume settings.",
-      "Select the correct audio device.",
-      "Reconnect your headphones.",
-      "Restart the computer."
-    ]
+    steps: ["Check volume settings.", "Select the correct audio device.", "Reconnect headphones.", "Restart the computer."]
   },
   battery: {
     title: "Battery drains quickly",
-    steps: [
-      "Check which apps use the most battery.",
-      "Reduce screen brightness if needed.",
-      "Close unused background apps.",
-      "Check for software updates."
-    ]
+    steps: ["Check battery usage.", "Reduce screen brightness if needed.", "Close unused apps.", "Install updates."]
   },
   charging: {
     title: "Charging problems",
-    steps: [
-      "Try another compatible charging cable.",
-      "Check the power adapter.",
-      "Try another power outlet.",
-      "Contact a repair technician if needed."
-    ]
+    steps: ["Try another compatible cable.", "Check the adapter.", "Try another outlet.", "Contact a repair technician."]
   },
   apps: {
     title: "Apps are not working",
-    steps: [
-      "Close and reopen the app.",
-      "Check your internet connection.",
-      "Update the app.",
-      "Restart your smartphone."
-    ]
+    steps: ["Close and reopen the app.", "Check your internet.", "Update the app.", "Restart your smartphone."]
   },
   storage: {
     title: "Storage is full",
-    steps: [
-      "Check which files use the most storage.",
-      "Remove files you no longer need.",
-      "Uninstall unused apps.",
-      "Back up important files first."
-    ]
+    steps: ["Check storage usage.", "Remove unnecessary files.", "Uninstall unused apps.", "Back up important files."]
   },
   wifi: {
     title: "Wi-Fi is not working",
-    steps: [
-      "Switch Wi-Fi off and on.",
-      "Check other devices.",
-      "Restart your router.",
-      "Reconnect to your network."
-    ]
+    steps: ["Switch Wi-Fi off and on.", "Check other devices.", "Restart your router.", "Reconnect to your network."]
   }
 };
 
 function showDevice(device) {
   currentDevice = device;
-
   const result = document.getElementById("result");
-  const problems = deviceProblems[device];
 
   result.innerHTML = `
     <h3>${device} Diagnostics</h3>
     <p>Select the problem you are experiencing:</p>
-
     <div class="problem-list">
-      ${problems.map(([id, name]) => `
-        <button onclick="showProblem('${id}')">
-          ${name} →
-        </button>
-      `).join("")}
+      ${deviceProblems[device].map(([id, name]) =>
+        `<button onclick="showProblem('${id}')">${name} →</button>`
+      ).join("")}
     </div>
-
     <button onclick="goHome()">← Back to devices</button>
   `;
 }
 
 function showProblem(problem) {
-  const result = document.getElementById("result");
   const solution = solutions[problem];
-
   if (!solution) return;
 
-  result.innerHTML = `
+  document.getElementById("result").innerHTML = `
     <h3>${solution.title}</h3>
     <p>Try these steps:</p>
-
-    <ol>
-      ${solution.steps.map(step => `<li>${step}</li>`).join("")}
-    </ol>
-
-    <button onclick="showDevice(currentDevice)">
-      ← Choose another problem
-    </button>
+    <ol>${solution.steps.map(step => `<li>${step}</li>`).join("")}</ol>
+    <button onclick="showDevice(currentDevice)">← Choose another problem</button>
   `;
 }
 
@@ -174,24 +110,13 @@ const CHAT_STORAGE_KEY = "techfix_chat_history";
 const systemMessage = {
   role: "system",
   content: `You are TechFix AI, a professional technical support assistant.
-
-Help users with:
-- iPhones and smartphones
-- Computers and laptops
-- Windows and macOS
-- Wi-Fi and internet
-- Apps and software
-- Hardware problems
-
-Rules:
-- Always answer in the language the user uses.
-- Be friendly and professional.
-- Give clear step-by-step instructions.
-- Ask questions when more information is needed.
-- Keep answers reasonably short.
-- Never pretend you have checked a device yourself.
-- Never recommend dangerous repairs.
-- Recommend a qualified technician when necessary.`
+Help with smartphones, computers, Windows, macOS, Wi-Fi, apps and hardware.
+Always answer in the user's language.
+Give clear, reasonably short step-by-step instructions.
+Ask questions when needed.
+Never pretend you checked a device yourself.
+Never recommend dangerous repairs.
+Recommend a qualified technician when necessary.`
 };
 
 let aiMessages = [systemMessage];
@@ -202,15 +127,10 @@ let aiMessages = [systemMessage];
 
 function saveChatHistory() {
   try {
-    const history = aiMessages.filter(message =>
-      message.role === "user" ||
-      message.role === "assistant"
+    const history = aiMessages.filter(m =>
+      m.role === "user" || m.role === "assistant"
     );
-
-    localStorage.setItem(
-      CHAT_STORAGE_KEY,
-      JSON.stringify(history)
-    );
+    localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(history));
   } catch (error) {
     console.warn("Could not save chat history:", error);
   }
@@ -218,113 +138,64 @@ function saveChatHistory() {
 
 function loadChatHistory() {
   const chat = document.getElementById("ai-messages");
-
   if (!chat) return;
 
   try {
-    const saved = JSON.parse(
-      localStorage.getItem(CHAT_STORAGE_KEY) || "[]"
-    );
+    const saved = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || "[]");
 
-    const validMessages = Array.isArray(saved)
-      ? saved.filter(message =>
-          (message.role === "user" ||
-           message.role === "assistant") &&
-          typeof message.content === "string"
+    const valid = Array.isArray(saved)
+      ? saved.filter(m =>
+          (m.role === "user" || m.role === "assistant") &&
+          typeof m.content === "string"
         )
       : [];
 
-    aiMessages = [
-      systemMessage,
-      ...validMessages
-    ];
-
+    aiMessages = [systemMessage, ...valid];
     chat.innerHTML = "";
 
-    if (validMessages.length === 0) {
+    if (valid.length === 0) {
       addChatMessage(
         "Hey! 👋 Welcome to TechFix AI. Tell me what's wrong with your device and I'll try to help!",
         "bot"
       );
     } else {
-      validMessages.forEach(message => {
-        addChatMessage(
-          message.content,
-          message.role === "user" ? "user" : "bot"
-        );
-      });
+      valid.forEach(m =>
+        addChatMessage(m.content, m.role === "user" ? "user" : "bot")
+      );
     }
   } catch (error) {
     console.warn("Could not load chat history:", error);
-
-    chat.innerHTML = "";
-
-    addChatMessage(
-      "Hey! 👋 Welcome to TechFix AI. How can I help you?",
-      "bot"
-    );
-  }
-}
-
-function clearChatHistory() {
-  aiMessages = [systemMessage];
-
-  try {
-    localStorage.removeItem(CHAT_STORAGE_KEY);
-  } catch (error) {
-    console.warn("Could not clear chat history:", error);
-  }
-
-  const chat = document.getElementById("ai-messages");
-
-  if (chat) {
-    chat.innerHTML = "";
-
-    addChatMessage(
-      "Hey! 👋 Welcome to TechFix AI. How can I help you?",
-      "bot"
-    );
   }
 }
 
 // ===================================
-// LOADING INDICATOR
+// LOADING SCREEN
 // ===================================
 
 function showAIProgress(message) {
-  const chat = document.getElementById("ai-messages");
+  const status = document.getElementById("ai-loading-status");
+  if (!status) return;
 
-  if (!chat) return;
-
-  let status = document.getElementById("ai-loading-status");
-
-  if (!status) {
-    status = document.createElement("div");
-
-    status.id = "ai-loading-status";
-    status.className = "chat-message bot-message";
-
-    chat.appendChild(status);
-  }
-
-  status.textContent = "⚡ Loading TechFix AI: " + message;
-
-  chat.scrollTop = chat.scrollHeight;
+  status.classList.add("active");
+  status.innerHTML = `
+    <div class="ai-loader"></div>
+    <h3>Starting TechFix AI...</h3>
+    <p>${message}</p>
+  `;
 }
 
 function removeAIProgress() {
-  document.getElementById("ai-loading-status")?.remove();
+  const status = document.getElementById("ai-loading-status");
+  if (status) status.classList.remove("active");
 }
 
 function showThinking() {
-  const chat = document.getElementById("ai-messages");
+  removeThinking();
 
+  const chat = document.getElementById("ai-messages");
   if (!chat) return;
 
-  removeAIProgress();
-
   const thinking = document.createElement("div");
-
   thinking.id = "ai-thinking";
   thinking.className = "chat-message bot-message";
   thinking.textContent = "⚡ TechFix AI is thinking...";
@@ -349,38 +220,26 @@ async function loadAI() {
   }
 
   if (!navigator.gpu) {
-    throw new Error(
-      "WebGPU is not supported by this browser."
-    );
+    throw new Error("WebGPU is not supported by this browser.");
   }
 
   aiLoading = true;
 
   try {
-    showAIProgress(
-      "Preparing the AI model. First startup may take a few minutes..."
-    );
+    showAIProgress("Preparing the AI model. First startup may take a few minutes...");
 
-    const webllm = await import(
-      "https://esm.run/@mlc-ai/web-llm"
-    );
+    const webllm = await import("https://esm.run/@mlc-ai/web-llm");
 
     aiEngine = await webllm.CreateMLCEngine(
       "Llama-3.2-1B-Instruct-q4f16_1-MLC",
       {
         initProgressCallback: progress => {
-          showAIProgress(progress.text);
+          showAIProgress(progress.text || "Loading model...");
         }
       }
     );
 
     removeAIProgress();
-
-    addChatMessage(
-      "TechFix AI is ready! 🚀 How can I help you?",
-      "bot"
-    );
-
     return aiEngine;
 
   } catch (error) {
@@ -399,36 +258,25 @@ async function loadAI() {
 
 async function sendAssistantMessage() {
   const input = document.getElementById("ai-input");
-
   if (!input || aiBusy) return;
 
   const message = input.value.trim();
-
   if (!message) return;
 
   addChatMessage(message, "user");
-
   input.value = "";
 
-  const sendButton = document.querySelector(
-    ".ai-input-area button"
-  );
+  const sendButton = document.querySelector(".ai-input-area button");
 
   aiBusy = true;
-
   input.disabled = true;
-
-  if (sendButton) {
-    sendButton.disabled = true;
-  }
+  if (sendButton) sendButton.disabled = true;
 
   try {
-    const engine = await loadAI();
+    aiMessages.push({ role: "user", content: message });
+    saveChatHistory();
 
-    aiMessages.push({
-      role: "user",
-      content: message
-    });
+    const engine = await loadAI();
 
     showThinking();
 
@@ -442,64 +290,49 @@ async function sendAssistantMessage() {
       response.choices?.[0]?.message?.content ||
       "Sorry, I couldn't generate an answer.";
 
-    aiMessages.push({
-      role: "assistant",
-      content: answer
-    });
+    aiMessages.push({ role: "assistant", content: answer });
 
     if (aiMessages.length > 13) {
       aiMessages.splice(1, 2);
     }
 
     removeThinking();
-
     addChatMessage(answer, "bot");
-
     saveChatHistory();
 
   } catch (error) {
     console.error("TechFix AI error:", error);
-
     removeThinking();
     removeAIProgress();
 
     addChatMessage(
-      "Sorry, something went wrong while starting or using the AI. Please check WebGPU support and reload the page.",
+      "Sorry, the AI could not start. Please check WebGPU support and reload the page.",
       "bot"
     );
 
   } finally {
     aiBusy = false;
-
     input.disabled = false;
-
-    if (sendButton) {
-      sendButton.disabled = false;
-    }
-
+    if (sendButton) sendButton.disabled = false;
     input.focus();
   }
 }
 
 // ===================================
-// DISPLAY CHAT MESSAGES
+// DISPLAY MESSAGES
 // ===================================
 
 function addChatMessage(message, sender) {
   const chat = document.getElementById("ai-messages");
-
   if (!chat) return;
 
   const bubble = document.createElement("div");
-
   bubble.className = sender === "user"
     ? "chat-message user-message"
     : "chat-message bot-message";
 
   bubble.textContent = message;
-
   chat.appendChild(bubble);
-
   chat.scrollTop = chat.scrollHeight;
 }
 
@@ -514,9 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (input) {
     input.addEventListener("keydown", event => {
-      if (event.key === "Enter") {
-        sendAssistantMessage();
-      }
+      if (event.key === "Enter") sendAssistantMessage();
     });
   }
 });
