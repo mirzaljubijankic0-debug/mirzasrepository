@@ -310,3 +310,73 @@ footer p {
     padding: 75px 7%;
   }
 }
+
+/* DIAGNOSTIC SYSTEM */
+
+#result {
+  margin: 45px auto 0;
+  max-width: 750px;
+  padding: 30px;
+  background: #101b32;
+  border: 1px solid rgba(45, 130, 255, 0.3);
+  border-radius: 20px;
+  text-align: left;
+  animation: appear 0.4s ease;
+}
+
+#result h3 {
+  color: #ffffff;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+#result p {
+  color: #aab9d0;
+  margin-bottom: 20px;
+}
+
+.problem-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.problem-list button,
+#result > button {
+  padding: 16px;
+  background: #172b4d;
+  border: 1px solid #2864a8;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.problem-list button:hover,
+#result > button:hover {
+  background: #1768d1;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px rgba(23, 104, 209, 0.3);
+}
+
+#result ol {
+  padding-left: 25px;
+  color: #d3def0;
+  line-height: 2;
+  margin-bottom: 25px;
+}
+
+#result li {
+  padding-left: 5px;
+}
+
+@media (max-width: 600px) {
+  .problem-list {
+    grid-template-columns: 1fr;
+  }
+
+  #result {
+    padding: 20px;
+  }
+}
