@@ -1,35 +1,45 @@
 
+let currentDevice = "Computer";
+
 function showDevice(device) {
+  currentDevice = device;
+
   const result = document.getElementById("result");
 
-  if (device === "Computer") {
-    result.innerHTML = `
-      <h3>Computer Diagnostics</h3>
-      <button onclick="showProblem('slow')">Computer is slow</button>
-      <button onclick="showProblem('internet')">Internet not working</button>
-      <button onclick="showProblem('startup')">Computer won't start</button>
-    `;
-  } else {
-    result.innerHTML = `
-      <h3>Smartphone Diagnostics</h3>
-      <button onclick="showProblem('battery')">Battery problems</button>
-      <button onclick="showProblem('charging')">Charging problems</button>
-      <button onclick="showProblem('apps')">Apps not working</button>
-    `;
-  }
+  const problems = device === "Computer"
+    ? [
+        ["slow", "Computer is slow"],
+        ["internet", "Internet not working"],
+        ["startup", "Computer won't start"]
+      ]
+    : [
+        ["battery", "Battery problems"],
+        ["charging", "Charging problems"],
+        ["apps", "Apps not working"]
+      ];
+
+  result.innerHTML = `
+    <h3>${device} Diagnostics</h3>
+    ${problems.map(([id, name]) =>
+      `<button onclick="showProblem('${id}')">${name}</button>`
+    ).join("")}
+    <p>Select a problem to get help.</p>
+  `;
 }
 
 function showProblem(problem) {
   const solutions = {
-    slow: "Close unused programs and check available storage.",
-    internet: "Restart your router and check your Wi-Fi connection.",
-    startup: "Check the power connection and try a normal restart.",
-    battery: "Check battery usage and close apps you don't need.",
-    charging: "Check the charging cable and try another compatible charger.",
+    slow: "Close unused programs and check your storage.",
+    internet: "Check your Wi-Fi and restart your router.",
+    startup: "Check the power connection and try restarting.",
+    battery: "Check battery usage and close unused apps.",
+    charging: "Check your cable and charging connection.",
     apps: "Update the app and restart your smartphone."
   };
 
-  document.getElementById("result").innerHTML =
-    `<h3>Suggested solution</h3><p>${solutions[problem]}</p>
-    <button onclick="showDevice('Computer')">Back</button>`;
+  document.getElementById("result").innerHTML = `
+    <h3>Suggested solution</h3>
+    <p>${solutions[problem]}</p>
+    <button onclick="showDevice(currentDevice)">← Back</button>
+  `;
 }
