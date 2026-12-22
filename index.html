@@ -4,18 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="description" content="TechFix provides smart device diagnostics and simple technical troubleshooting.">
   <title>TechFix | Smart Device Support</title>
-
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
   <nav class="navbar">
     <div class="logo">TECH<span>FIX</span></div>
-
     <div class="nav-links">
       <a href="#home">Home</a>
       <a href="#devices">Diagnostics</a>
@@ -25,73 +21,33 @@
   </nav>
 
   <main>
-
-    <!-- HERO SECTION -->
-
     <section class="hero" id="home">
-
       <div class="hero-content">
         <span class="tag">SMART TECHNOLOGY SUPPORT</span>
-
-        <h1>
-          Technology problems?<br>
-          <span>We've got the fix.</span>
-        </h1>
-
-        <p>
-          Fast, simple and intelligent troubleshooting
-          for your everyday devices.
-        </p>
-
-        <a href="#devices" class="main-button">
-          Start diagnostics →
-        </a>
-
+        <h1>Technology problems?<br><span>We've got the fix.</span></h1>
+        <p>Fast, simple and intelligent troubleshooting for your everyday devices.</p>
+        <a href="#devices" class="main-button">Start diagnostics →</a>
         <div class="hero-stats">
-          <div>
-            <strong>24/7</strong>
-            <span>Digital support</span>
-          </div>
-
-          <div>
-            <strong>10+</strong>
-            <span>Solutions</span>
-          </div>
-
-          <div>
-            <strong>Easy</strong>
-            <span>To understand</span>
-          </div>
+          <div><strong>24/7</strong><span>Digital support</span></div>
+          <div><strong>10+</strong><span>Solutions</span></div>
+          <div><strong>Easy</strong><span>To understand</span></div>
         </div>
       </div>
-
       <div class="hero-visual">
-
         <div class="glow"></div>
-
         <div class="laptop">
           <div class="laptop-screen">
-            <div class="screen-top">
-              <span>TECHFIX</span>
-              <span class="online-dot">● ONLINE</span>
-            </div>
-
+            <div class="screen-top"><span>TECHFIX</span><span class="online-dot">● ONLINE</span></div>
             <div class="screen-content">
               <div class="screen-icon">⚡</div>
               <h3>System Status</h3>
               <p>All systems ready</p>
-
-              <div class="status-bar">
-                <div></div>
-              </div>
-
+              <div class="status-bar"><div></div></div>
               <span class="status-text">DEVICE PROTECTED</span>
             </div>
           </div>
-
           <div class="laptop-base"></div>
         </div>
-
         <div class="phone">
           <div class="phone-camera"></div>
           <div class="phone-content">
@@ -103,150 +59,80 @@
             <div class="phone-check">✓</div>
           </div>
         </div>
-
-        <div class="floating-label">
-          <span>✓</span> Smart diagnostics
-        </div>
-
+        <div class="floating-label"><span>✓</span> Smart diagnostics</div>
       </div>
-
     </section>
 
-    <!-- DEVICE DIAGNOSTICS -->
-
     <section class="devices" id="devices">
-
       <span class="tag">DEVICE SUPPORT</span>
-
       <h2>What device needs help?</h2>
-
       <p>Select your device to find a solution.</p>
-
       <div class="device-grid">
-
         <div class="device-card">
           <div class="device-icon">💻</div>
           <h3>Computer</h3>
           <p>Performance, internet and startup issues.</p>
-
-          <button onclick="showDevice('Computer')">
-            Diagnose computer →
-          </button>
+          <button onclick="showDevice('Computer')">Diagnose computer →</button>
         </div>
-
         <div class="device-card">
           <div class="device-icon">📱</div>
           <h3>Smartphone</h3>
           <p>Battery, charging and application issues.</p>
-
-          <button onclick="showDevice('Smartphone')">
-            Diagnose smartphone →
-          </button>
+          <button onclick="showDevice('Smartphone')">Diagnose smartphone →</button>
         </div>
-
       </div>
-
       <div id="result"></div>
-
     </section>
 
-    <!-- AI ASSISTANT -->
-
     <section class="ai-section" id="ai-assistant">
-
       <div class="ai-container">
-
         <div class="ai-heading">
           <span class="ai-label">INTELLIGENT SUPPORT</span>
-
-          <h2>
-            Meet your <span>AI Assistant.</span>
-          </h2>
-
-          <p>
-            Got a tech problem? Let TechFix help you
-            find a solution.
-          </p>
+          <h2>Meet your <span>AI Assistant.</span></h2>
+          <p>Got a tech problem? Let TechFix help you find a solution.</p>
         </div>
 
         <div class="ai-chat">
-
           <div class="ai-chat-header">
-
             <div class="ai-avatar">T</div>
-
             <div>
               <h3>TechFix AI</h3>
               <span>● Online · Ready to help</span>
             </div>
-
             <div class="ai-status">AI</div>
-
           </div>
 
           <div class="ai-messages" id="ai-messages">
-
-            <div class="chat-message bot-message">
-              Hey! 👋 Welcome to TechFix AI.
-              Tell me what's wrong with your device
-              and I'll try to help!
+            <div id="ai-loading-status" class="ai-loading-screen">
+              <div class="ai-loader"></div>
+              <h3>Starting TechFix AI...</h3>
+              <p>Preparing your AI assistant. Please wait.</p>
             </div>
-
           </div>
 
           <div class="ai-input-area">
-
-            <input
-              type="text"
-              id="ai-input"
-              placeholder="Describe your tech problem..."
-              autocomplete="off"
-            >
-
-            <button onclick="sendAssistantMessage()">
-              Send →
-            </button>
-
+            <input type="text" id="ai-input" placeholder="Describe your tech problem..." autocomplete="off">
+            <button onclick="sendAssistantMessage()">Send →</button>
           </div>
 
-          <p class="ai-disclaimer">
-            TechFix AI Beta · Automated troubleshooting suggestions
-          </p>
-
+          <p class="ai-disclaimer">TechFix AI Beta · Automated troubleshooting suggestions</p>
         </div>
-
       </div>
-
     </section>
-
-    <!-- ABOUT -->
 
     <section class="about" id="about">
-
       <span class="tag">ABOUT TECHFIX</span>
-
       <h2>Technology made simple.</h2>
-
-      <p>
-        TechFix helps you understand technical problems
-        and find simple solutions without unnecessary complexity.
-      </p>
-
+      <p>TechFix helps you understand technical problems and find simple solutions without unnecessary complexity.</p>
     </section>
-
   </main>
-
-  <!-- FOOTER -->
 
   <footer>
     <div class="logo">TECH<span>FIX</span></div>
-
     <p>Smart technical troubleshooting.</p>
-
     <p>© 2026 TechFix. All rights reserved.</p>
   </footer>
 
   <script src="app.js"></script>
-
 </body>
 </html>
