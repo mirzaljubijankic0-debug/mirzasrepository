@@ -1,6 +1,10 @@
 
 let currentDevice = "Computer";
 
+// ===================================
+// DIAGNOSTICS
+// ===================================
+
 const deviceProblems = {
   Computer: [
     ["slow", "Computer is slow"],
@@ -111,8 +115,6 @@ const solutions = {
   }
 };
 
-// DIAGNOSTICS
-
 function showDevice(device) {
   currentDevice = device;
 
@@ -122,7 +124,6 @@ function showDevice(device) {
   result.innerHTML = `
     <h3>${device} Diagnostics</h3>
     <p>Select the problem you are experiencing:</p>
-
     <div class="problem-list">
       ${problems.map(([id, name]) => `
         <button onclick="showProblem('${id}')">
@@ -130,7 +131,6 @@ function showDevice(device) {
         </button>
       `).join("")}
     </div>
-
     <button onclick="goHome()">← Back to devices</button>
   `;
 }
@@ -144,11 +144,9 @@ function showProblem(problem) {
   result.innerHTML = `
     <h3>${solution.title}</h3>
     <p>Try these steps:</p>
-
     <ol>
       ${solution.steps.map(step => `<li>${step}</li>`).join("")}
     </ol>
-
     <button onclick="showDevice(currentDevice)">
       ← Choose another problem
     </button>
@@ -159,22 +157,154 @@ function goHome() {
   document.getElementById("result").innerHTML = "";
 }
 
-// TECHFIX AI ASSISTANT
+// ===================================
+// REAL TECHFIX AI - WEBLLM
+// ===================================
 
-function sendAssistantMessage() {
+let aiEngine = null;
+let aiLoading = false;
+let aiMessages = [
+  {
+    role: "system",
+    content: `You are TechFix AI, a helpful technical support assistant.
+
+Your job is to help users troubleshoot:
+- Smartphones and iPhones
+- Computers and laptops
+- Windows and macOS
+- Wi-Fi and internet
+- Apps, software and hardware
+
+Rules:
+- Always answer in the language the user uses.
+- Be friendly, professional and helpful.
+- Give clear step-by-step instructions.
+- Ask questions if you need more information.
+- Keep answers reasonably short and easy to understand.
+- Never pretend you have checked a device yourself.
+- Never recommend unsafe repairs or opening devices.
+- If a problem requires professional repair, explain that clearly.`
+  }
+];
+
+async function loadAI() {
+  if (aiEngine) return aiEngine;
+
+  if (aiLoading) {
+    throw new Error("The AI is already loading. Please wait.");
+  }
+
+  aiLoading = true;
+
+  try {
+    addChatMessage(
+      "Loading TechFix AI for the first time... This may take a few minutes. Please wait.",
+      "bot"
+    );
+
+    const webllm = await import(
+      "https://esm.run/@mlc-ai/web-llm"
+    );
+
+    aiEngine = await webllm.CreateMLCEngine(
+      "Llama-3.2-1B-Instruct-q4f16_1-MLC",
+      {
+        initProgressCallback: (progress) => {
+          console.log("TechFix AI:", progress.text);
+        }
+      }
+    );
+
+    addChatMessage(
+      "TechFix AI is ready! How can I help you? 🚀",
+      "bot"
+    );
+
+    return aiEngine;
+
+  } catch (error) {
+    aiEngine = null;
+    throw error;
+
+  } finally {
+    aiLoading = false;
+  }
+}
+
+// ===================================
+// CHAT
+// ===================================
+
+async function sendAssistantMessage() {
   const input = document.getElementById("ai-input");
   const message = input.value.trim();
 
   if (!message) return;
 
+  if (aiLoading) {
+    addChatMessage(
+      "Please wait until the AI has finished loading.",
+      "bot"
+    );
+    return;
+  }
+
   addChatMessage(message, "user");
   input.value = "";
 
-  setTimeout(() => {
-    const answer = getAssistantAnswer(message);
+  const sendButton = document.querySelector(".ai-input-area button");
+
+  if (sendButton) sendButton.disabled = true;
+  input.disabled = true;
+
+  try {
+    const engine = await loadAI();
+
+    aiMessages.push({
+      role: "user",
+      content: message
+    });
+
+    const response = await engine.chat.completions.create({
+      messages: aiMessages,
+      temperature: 0.7,
+      max_tokens: 350
+    });
+
+    const answer =
+      response.choices[0].message.content ||
+      "Sorry, I couldn't generate an answer.";
+
+    aiMessages.push({
+      role: "assistant",
+      content: answer
+    });
+
+    // Keep the conversation within a manageable size
+    if (aiMessages.length > 13) {
+      aiMessages.splice(1, 2);
+    }
+
     addChatMessage(answer, "bot");
-  }, 400);
+
+  } catch (error) {
+    console.error("TechFix AI error:", error);
+
+    addChatMessage(
+      "Sorry, the AI couldn't start or respond. Please check your browser, internet connection and WebGPU support, then reload the page.",
+      "bot"
+    );
+
+  } finally {
+    input.disabled = false;
+    if (sendButton) sendButton.disabled = false;
+    input.focus();
+  }
 }
+
+// ===================================
+// CHAT MESSAGE DISPLAY
+// ===================================
 
 function addChatMessage(message, sender) {
   const chat = document.getElementById("ai-messages");
@@ -182,78 +312,20 @@ function addChatMessage(message, sender) {
   if (!chat) return;
 
   const bubble = document.createElement("div");
+
   bubble.className = sender === "user"
     ? "chat-message user-message"
     : "chat-message bot-message";
 
   bubble.textContent = message;
-  chat.appendChild(bubble);
 
+  chat.appendChild(bubble);
   chat.scrollTop = chat.scrollHeight;
 }
 
-function getAssistantAnswer(message) {
-  const text = message.toLowerCase();
-
-  if (
-    text.includes("iphone") ||
-    text.includes("handy") ||
-    text.includes("smartphone")
-  ) {
-    if (text.includes("lad") || text.includes("charging")) {
-      return "📱 Charging problem? Try a compatible cable and adapter, check the power outlet and restart your phone. If it still doesn't charge, get the charging port checked by a technician.";
-    }
-
-    if (text.includes("akku") || text.includes("battery")) {
-      return "🔋 Battery problem? Check your battery usage in settings, look for apps using lots of energy and check for software updates.";
-    }
-
-    return "📱 I can help with your smartphone! Is it a battery, charging, Wi-Fi, storage or app problem?";
-  }
-
-  if (
-    text.includes("computer") ||
-    text.includes("pc") ||
-    text.includes("laptop")
-  ) {
-    if (text.includes("langsam") || text.includes("slow")) {
-      return "💻 Is your computer slow? Close unused programs, check your storage and install available updates.";
-    }
-
-    if (text.includes("start")) {
-      return "💻 Check the power connection and outlet first. If your computer still won't start, ask a technician to check it.";
-    }
-
-    return "💻 I can help with your computer! Is it running slowly, overheating, having internet problems or having sound problems?";
-  }
-
-  if (
-    text.includes("wifi") ||
-    text.includes("internet") ||
-    text.includes("wlan")
-  ) {
-    return "🌐 Try switching Wi-Fi off and on, restarting your router and reconnecting your device. Does another device have internet?";
-  }
-
-  if (
-    text.includes("hallo") ||
-    text.includes("hey") ||
-    text.includes("hello")
-  ) {
-    return "Hey! 👋 Welcome to TechFix AI. Tell me what's wrong with your device and I'll try to help!";
-  }
-
-  if (
-    text.includes("danke") ||
-    text.includes("thanks")
-  ) {
-    return "You're welcome! 😊 Is there anything else I can help you with?";
-  }
-
-  return "I'm here to help! Could you tell me which device you use and what exactly isn't working? For example: iPhone, computer, Wi-Fi or an app.";
-}
-
+// ===================================
 // ENTER KEY SUPPORT
+// ===================================
 
 document.addEventListener("DOMContentLoaded", () => {
   const input = document.getElementById("ai-input");
