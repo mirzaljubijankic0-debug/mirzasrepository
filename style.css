@@ -380,3 +380,244 @@ footer p {
     padding: 20px;
   }
 }
+
+/* TECHFIX HERO DEVICE DESIGN */
+
+.hero-visual {
+  position: relative;
+  width: 48%;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.glow {
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  background: #087bff;
+  filter: blur(120px);
+  opacity: 0.35;
+  border-radius: 50%;
+}
+
+.laptop {
+  position: relative;
+  width: 340px;
+  z-index: 2;
+  transform: rotateY(-12deg) rotateX(5deg);
+  animation: float 5s ease-in-out infinite;
+}
+
+.laptop-screen {
+  height: 230px;
+  background: linear-gradient(145deg, #172c4b, #07111f);
+  border: 5px solid #53677f;
+  border-radius: 13px 13px 5px 5px;
+  box-shadow: 0 0 35px rgba(0, 115, 255, 0.35);
+  overflow: hidden;
+}
+
+.screen-top {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px;
+  font-size: 11px;
+  color: #a9c8ff;
+  border-bottom: 1px solid #29415e;
+}
+
+.online-dot {
+  color: #36e5a0;
+}
+
+.screen-content {
+  text-align: center;
+  padding: 20px;
+}
+
+.screen-icon {
+  font-size: 35px;
+  color: #3c9bff;
+}
+
+.screen-content h3 {
+  color: white;
+  margin: 8px;
+}
+
+.screen-content p {
+  color: #aab9d0;
+  font-size: 12px;
+}
+
+.status-bar {
+  height: 5px;
+  background: #263b56;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+.status-bar div {
+  width: 85%;
+  height: 100%;
+  background: #1685ff;
+  border-radius: 10px;
+}
+
+.status-text {
+  display: block;
+  margin-top: 12px;
+  color: #36e5a0;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.laptop-base {
+  width: 110%;
+  height: 12px;
+  margin-left: -5%;
+  background: linear-gradient(#8295a9, #27384b);
+  border-radius: 2px 2px 15px 15px;
+}
+
+.phone {
+  position: absolute;
+  z-index: 3;
+  width: 105px;
+  height: 205px;
+  right: 2%;
+  bottom: 40px;
+  background: #101c30;
+  border: 4px solid #687c95;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0, 115, 255, 0.4);
+  animation: float 4s ease-in-out infinite reverse;
+}
+
+.phone-camera {
+  width: 35px;
+  height: 6px;
+  background: #52657d;
+  border-radius: 10px;
+  margin: 7px auto;
+}
+
+.phone-content {
+  text-align: center;
+  padding: 12px 5px;
+}
+
+.phone-logo {
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.phone-logo span {
+  color: #238aff;
+}
+
+.phone-content h4 {
+  color: white;
+  margin: 5px;
+}
+
+.phone-content p {
+  color: #9eb4d1;
+  font-size: 10px;
+}
+
+.phone-line {
+  height: 5px;
+  width: 65%;
+  margin: 12px auto;
+  background: #294b75;
+  border-radius: 10px;
+}
+
+.phone-line.short {
+  width: 40%;
+  margin-top: 5px;
+}
+
+.phone-check {
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  margin: 15px auto;
+  background: #087bff;
+  color: white;
+  border-radius: 50%;
+}
+
+.floating-label {
+  position: absolute;
+  z-index: 4;
+  bottom: 15px;
+  left: 0;
+  padding: 12px 18px;
+  color: white;
+  background: #142944;
+  border: 1px solid #287bce;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 115, 255, 0.2);
+  font-size: 13px;
+}
+
+.floating-label span {
+  color: #36e5a0;
+  margin-right: 7px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.hero-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hero-stats strong {
+  color: #3b9aff;
+  font-size: 20px;
+}
+
+.hero-stats span {
+  color: #aab9d0;
+  font-size: 11px;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-content,
+  .hero-visual {
+    width: 100%;
+  }
+
+  .hero-visual {
+    min-height: 350px;
+  }
+
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .laptop {
+    width: 270px;
+  }
+
+  .phone {
+    right: 0;
+  }
+}
