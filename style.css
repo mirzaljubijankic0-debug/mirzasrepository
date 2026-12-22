@@ -867,3 +867,44 @@ footer p {
 .ai-input-area input:disabled {
   opacity: 0.7;
 }
+
+.ai-loading-screen {
+  display: none;
+  text-align: center;
+  padding: 30px 15px;
+  color: #65b5ff;
+}
+
+.ai-loading-screen.active {
+  display: block;
+}
+
+.ai-loader {
+  width: 35px;
+  height: 35px;
+  border: 3px solid rgba(101, 181, 255, 0.2);
+  border-top: 3px solid #65b5ff;
+  border-radius: 50%;
+  animation: techfixSpin 0.8s linear infinite;
+  margin: 0 auto 15px;
+}
+
+@keyframes techfixSpin {
+  to { transform: rotate(360deg); }
+}
+
+#ai-thinking {
+  color: #65b5ff;
+  animation: techfixPulse 1.5s infinite;
+}
+
+@keyframes techfixPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.ai-input-area button:disabled,
+.ai-input-area input:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
