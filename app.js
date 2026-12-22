@@ -1,6 +1,6 @@
 
 let currentDevice = "Computer";
-console.log("TECHFIX APP JS LOADED");
+
 // ===================================
 // DIAGNOSTICS
 // ===================================
@@ -124,6 +124,7 @@ function showDevice(device) {
   result.innerHTML = `
     <h3>${device} Diagnostics</h3>
     <p>Select the problem you are experiencing:</p>
+
     <div class="problem-list">
       ${problems.map(([id, name]) => `
         <button onclick="showProblem('${id}')">
@@ -131,6 +132,7 @@ function showDevice(device) {
         </button>
       `).join("")}
     </div>
+
     <button onclick="goHome()">← Back to devices</button>
   `;
 }
@@ -144,9 +146,11 @@ function showProblem(problem) {
   result.innerHTML = `
     <h3>${solution.title}</h3>
     <p>Try these steps:</p>
+
     <ol>
       ${solution.steps.map(step => `<li>${step}</li>`).join("")}
     </ol>
+
     <button onclick="showDevice(currentDevice)">
       ← Choose another problem
     </button>
@@ -158,48 +162,203 @@ function goHome() {
 }
 
 // ===================================
-// REAL TECHFIX AI - WEBLLM
+// TECHFIX AI
 // ===================================
 
 let aiEngine = null;
 let aiLoading = false;
-let aiMessages = [
-  {
-    role: "system",
-    content: `You are TechFix AI, a helpful technical support assistant.
+let aiBusy = false;
 
-Your job is to help users troubleshoot:
-- Smartphones and iPhones
+const CHAT_STORAGE_KEY = "techfix_chat_history";
+
+const systemMessage = {
+  role: "system",
+  content: `You are TechFix AI, a professional technical support assistant.
+
+Help users with:
+- iPhones and smartphones
 - Computers and laptops
 - Windows and macOS
 - Wi-Fi and internet
-- Apps, software and hardware
+- Apps and software
+- Hardware problems
 
 Rules:
 - Always answer in the language the user uses.
-- Be friendly, professional and helpful.
+- Be friendly and professional.
 - Give clear step-by-step instructions.
-- Ask questions if you need more information.
-- Keep answers reasonably short and easy to understand.
+- Ask questions when more information is needed.
+- Keep answers reasonably short.
 - Never pretend you have checked a device yourself.
-- Never recommend unsafe repairs or opening devices.
-- If a problem requires professional repair, explain that clearly.`
+- Never recommend dangerous repairs.
+- Recommend a qualified technician when necessary.`
+};
+
+let aiMessages = [systemMessage];
+
+// ===================================
+// CHAT HISTORY
+// ===================================
+
+function saveChatHistory() {
+  try {
+    const history = aiMessages.filter(message =>
+      message.role === "user" ||
+      message.role === "assistant"
+    );
+
+    localStorage.setItem(
+      CHAT_STORAGE_KEY,
+      JSON.stringify(history)
+    );
+  } catch (error) {
+    console.warn("Could not save chat history:", error);
   }
-];
+}
+
+function loadChatHistory() {
+  const chat = document.getElementById("ai-messages");
+
+  if (!chat) return;
+
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(CHAT_STORAGE_KEY) || "[]"
+    );
+
+    const validMessages = Array.isArray(saved)
+      ? saved.filter(message =>
+          (message.role === "user" ||
+           message.role === "assistant") &&
+          typeof message.content === "string"
+        )
+      : [];
+
+    aiMessages = [
+      systemMessage,
+      ...validMessages
+    ];
+
+    chat.innerHTML = "";
+
+    if (validMessages.length === 0) {
+      addChatMessage(
+        "Hey! 👋 Welcome to TechFix AI. Tell me what's wrong with your device and I'll try to help!",
+        "bot"
+      );
+    } else {
+      validMessages.forEach(message => {
+        addChatMessage(
+          message.content,
+          message.role === "user" ? "user" : "bot"
+        );
+      });
+    }
+  } catch (error) {
+    console.warn("Could not load chat history:", error);
+
+    chat.innerHTML = "";
+
+    addChatMessage(
+      "Hey! 👋 Welcome to TechFix AI. How can I help you?",
+      "bot"
+    );
+  }
+}
+
+function clearChatHistory() {
+  aiMessages = [systemMessage];
+
+  try {
+    localStorage.removeItem(CHAT_STORAGE_KEY);
+  } catch (error) {
+    console.warn("Could not clear chat history:", error);
+  }
+
+  const chat = document.getElementById("ai-messages");
+
+  if (chat) {
+    chat.innerHTML = "";
+
+    addChatMessage(
+      "Hey! 👋 Welcome to TechFix AI. How can I help you?",
+      "bot"
+    );
+  }
+}
+
+// ===================================
+// LOADING INDICATOR
+// ===================================
+
+function showAIProgress(message) {
+  const chat = document.getElementById("ai-messages");
+
+  if (!chat) return;
+
+  let status = document.getElementById("ai-loading-status");
+
+  if (!status) {
+    status = document.createElement("div");
+
+    status.id = "ai-loading-status";
+    status.className = "chat-message bot-message";
+
+    chat.appendChild(status);
+  }
+
+  status.textContent = "⚡ Loading TechFix AI: " + message;
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function removeAIProgress() {
+  document.getElementById("ai-loading-status")?.remove();
+}
+
+function showThinking() {
+  const chat = document.getElementById("ai-messages");
+
+  if (!chat) return;
+
+  removeAIProgress();
+
+  const thinking = document.createElement("div");
+
+  thinking.id = "ai-thinking";
+  thinking.className = "chat-message bot-message";
+  thinking.textContent = "⚡ TechFix AI is thinking...";
+
+  chat.appendChild(thinking);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function removeThinking() {
+  document.getElementById("ai-thinking")?.remove();
+}
+
+// ===================================
+// LOAD AI MODEL
+// ===================================
 
 async function loadAI() {
   if (aiEngine) return aiEngine;
 
   if (aiLoading) {
-    throw new Error("The AI is already loading. Please wait.");
+    throw new Error("AI is already loading.");
+  }
+
+  if (!navigator.gpu) {
+    throw new Error(
+      "WebGPU is not supported by this browser."
+    );
   }
 
   aiLoading = true;
 
   try {
-    addChatMessage(
-      "Loading TechFix AI for the first time... This may take a few minutes. Please wait.",
-      "bot"
+    showAIProgress(
+      "Preparing the AI model. First startup may take a few minutes..."
     );
 
     const webllm = await import(
@@ -209,14 +368,16 @@ async function loadAI() {
     aiEngine = await webllm.CreateMLCEngine(
       "Llama-3.2-1B-Instruct-q4f16_1-MLC",
       {
-        initProgressCallback: (progress) => {
-          console.log("TechFix AI:", progress.text);
+        initProgressCallback: progress => {
+          showAIProgress(progress.text);
         }
       }
     );
 
+    removeAIProgress();
+
     addChatMessage(
-      "TechFix AI is ready! How can I help you? 🚀",
+      "TechFix AI is ready! 🚀 How can I help you?",
       "bot"
     );
 
@@ -224,6 +385,7 @@ async function loadAI() {
 
   } catch (error) {
     aiEngine = null;
+    removeAIProgress();
     throw error;
 
   } finally {
@@ -232,30 +394,33 @@ async function loadAI() {
 }
 
 // ===================================
-// CHAT
+// SEND MESSAGE
 // ===================================
 
 async function sendAssistantMessage() {
   const input = document.getElementById("ai-input");
+
+  if (!input || aiBusy) return;
+
   const message = input.value.trim();
 
   if (!message) return;
 
-  if (aiLoading) {
-    addChatMessage(
-      "Please wait until the AI has finished loading.",
-      "bot"
-    );
-    return;
-  }
-
   addChatMessage(message, "user");
+
   input.value = "";
 
-  const sendButton = document.querySelector(".ai-input-area button");
+  const sendButton = document.querySelector(
+    ".ai-input-area button"
+  );
 
-  if (sendButton) sendButton.disabled = true;
+  aiBusy = true;
+
   input.disabled = true;
+
+  if (sendButton) {
+    sendButton.disabled = true;
+  }
 
   try {
     const engine = await loadAI();
@@ -265,6 +430,8 @@ async function sendAssistantMessage() {
       content: message
     });
 
+    showThinking();
+
     const response = await engine.chat.completions.create({
       messages: aiMessages,
       temperature: 0.7,
@@ -272,7 +439,7 @@ async function sendAssistantMessage() {
     });
 
     const answer =
-      response.choices[0].message.content ||
+      response.choices?.[0]?.message?.content ||
       "Sorry, I couldn't generate an answer.";
 
     aiMessages.push({
@@ -280,30 +447,42 @@ async function sendAssistantMessage() {
       content: answer
     });
 
-    // Keep the conversation within a manageable size
     if (aiMessages.length > 13) {
       aiMessages.splice(1, 2);
     }
 
+    removeThinking();
+
     addChatMessage(answer, "bot");
+
+    saveChatHistory();
 
   } catch (error) {
     console.error("TechFix AI error:", error);
 
+    removeThinking();
+    removeAIProgress();
+
     addChatMessage(
-      "Sorry, the AI couldn't start or respond. Please check your browser, internet connection and WebGPU support, then reload the page.",
+      "Sorry, something went wrong while starting or using the AI. Please check WebGPU support and reload the page.",
       "bot"
     );
 
   } finally {
+    aiBusy = false;
+
     input.disabled = false;
-    if (sendButton) sendButton.disabled = false;
+
+    if (sendButton) {
+      sendButton.disabled = false;
+    }
+
     input.focus();
   }
 }
 
 // ===================================
-// CHAT MESSAGE DISPLAY
+// DISPLAY CHAT MESSAGES
 // ===================================
 
 function addChatMessage(message, sender) {
@@ -320,14 +499,17 @@ function addChatMessage(message, sender) {
   bubble.textContent = message;
 
   chat.appendChild(bubble);
+
   chat.scrollTop = chat.scrollHeight;
 }
 
 // ===================================
-// ENTER KEY SUPPORT
+// STARTUP
 // ===================================
 
 document.addEventListener("DOMContentLoaded", () => {
+  loadChatHistory();
+
   const input = document.getElementById("ai-input");
 
   if (input) {
