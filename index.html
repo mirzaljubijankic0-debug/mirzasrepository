@@ -1,39 +1,102 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>TechFix</title>
-
+  <title>TechFix | Smart Device Support</title>
   <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
-  <main class="container">
+  <nav class="navbar">
+    <div class="logo">TECH<span>FIX</span></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#devices">Diagnostics</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
 
-    <h1>TechFix</h1>
+  <main>
 
-    <p>Smart technical troubleshooting.</p>
+    <section class="hero" id="home">
 
-    <h2>Select your device</h2>
+      <div class="hero-content">
+        <span class="tag">SMART TECHNOLOGY SUPPORT</span>
 
-    <button onclick="showDevice('Computer')">Computer</button>
+        <h1>Technology problems?<br>
+          <span>We've got the fix.</span>
+        </h1>
 
-    <button onclick="showDevice('Smartphone')">Smartphone</button>
+        <p>
+          Fast, simple and intelligent troubleshooting
+          for your everyday devices.
+        </p>
 
-    <p id="result"></p>
+        <a href="#devices" class="main-button">
+          Start diagnostics →
+        </a>
+      </div>
+
+      <div class="hero-icon">
+        <div class="icon-circle">⚡</div>
+      </div>
+
+    </section>
+
+    <section class="devices" id="devices">
+
+      <span class="tag">DEVICE SUPPORT</span>
+      <h2>What device needs help?</h2>
+      <p>Select your device to find a solution.</p>
+
+      <div class="device-grid">
+
+        <div class="device-card">
+          <div class="device-icon">💻</div>
+          <h3>Computer</h3>
+          <p>Performance, internet and startup issues.</p>
+          <button onclick="showDevice('Computer')">
+            Diagnose computer →
+          </button>
+        </div>
+
+        <div class="device-card">
+          <div class="device-icon">📱</div>
+          <h3>Smartphone</h3>
+          <p>Battery, charging and application issues.</p>
+          <button onclick="showDevice('Smartphone')">
+            Diagnose smartphone →
+          </button>
+        </div>
+
+      </div>
+
+      <div id="result"></div>
+
+    </section>
+
+    <section class="about" id="about">
+      <span class="tag">ABOUT TECHFIX</span>
+      <h2>Technology made simple.</h2>
+      <p>
+        TechFix helps you understand technical problems
+        and find simple solutions without unnecessary complexity.
+      </p>
+    </section>
 
   </main>
+
+  <footer>
+    <div class="logo">TECH<span>FIX</span></div>
+    <p>Smart technical troubleshooting.</p>
+    <p>© 2026 TechFix. All rights reserved.</p>
+  </footer>
 
   <script src="app.js"></script>
 
 </body>
-
 </html>
