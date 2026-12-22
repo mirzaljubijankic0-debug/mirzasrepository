@@ -20,10 +20,13 @@ function showDevice(device) {
 
   result.innerHTML = `
     <h3>${device} Diagnostics</h3>
+
     ${problems.map(([id, name]) =>
       `<button onclick="showProblem('${id}')">${name}</button>`
     ).join("")}
+
     <p>Select a problem to get help.</p>
+    <button onclick="goHome()">← Back to devices</button>
   `;
 }
 
@@ -42,4 +45,8 @@ function showProblem(problem) {
     <p>${solutions[problem]}</p>
     <button onclick="showDevice(currentDevice)">← Back</button>
   `;
+}
+
+function goHome() {
+  document.getElementById("result").innerHTML = "";
 }
