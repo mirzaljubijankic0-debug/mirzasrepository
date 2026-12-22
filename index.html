@@ -5,7 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <meta name="description" content="TechFix provides smart device diagnostics and simple technical troubleshooting.">
   <title>TechFix | Smart Device Support</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -17,11 +19,14 @@
     <div class="nav-links">
       <a href="#home">Home</a>
       <a href="#devices">Diagnostics</a>
+      <a href="#ai-assistant">AI Assistant</a>
       <a href="#about">About</a>
     </div>
   </nav>
 
   <main>
+
+    <!-- HERO SECTION -->
 
     <section class="hero" id="home">
 
@@ -107,6 +112,8 @@
 
     </section>
 
+    <!-- DEVICE DIAGNOSTICS -->
+
     <section class="devices" id="devices">
 
       <span class="tag">DEVICE SUPPORT</span>
@@ -143,6 +150,77 @@
 
     </section>
 
+    <!-- AI ASSISTANT -->
+
+    <section class="ai-section" id="ai-assistant">
+
+      <div class="ai-container">
+
+        <div class="ai-heading">
+          <span class="ai-label">INTELLIGENT SUPPORT</span>
+
+          <h2>
+            Meet your <span>AI Assistant.</span>
+          </h2>
+
+          <p>
+            Got a tech problem? Let TechFix help you
+            find a solution.
+          </p>
+        </div>
+
+        <div class="ai-chat">
+
+          <div class="ai-chat-header">
+
+            <div class="ai-avatar">T</div>
+
+            <div>
+              <h3>TechFix AI</h3>
+              <span>● Online · Ready to help</span>
+            </div>
+
+            <div class="ai-status">AI</div>
+
+          </div>
+
+          <div class="ai-messages" id="ai-messages">
+
+            <div class="chat-message bot-message">
+              Hey! 👋 Welcome to TechFix AI.
+              Tell me what's wrong with your device
+              and I'll try to help!
+            </div>
+
+          </div>
+
+          <div class="ai-input-area">
+
+            <input
+              type="text"
+              id="ai-input"
+              placeholder="Describe your tech problem..."
+              autocomplete="off"
+            >
+
+            <button onclick="sendAssistantMessage()">
+              Send →
+            </button>
+
+          </div>
+
+          <p class="ai-disclaimer">
+            TechFix AI Beta · Automated troubleshooting suggestions
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
     <section class="about" id="about">
 
       <span class="tag">ABOUT TECHFIX</span>
@@ -158,9 +236,13 @@
 
   </main>
 
+  <!-- FOOTER -->
+
   <footer>
     <div class="logo">TECH<span>FIX</span></div>
+
     <p>Smart technical troubleshooting.</p>
+
     <p>© 2026 TechFix. All rights reserved.</p>
   </footer>
 
