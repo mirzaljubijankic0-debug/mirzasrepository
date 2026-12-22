@@ -1,86 +1,257 @@
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at top, #1e3a8a 0%, transparent 40%),
-    #080e1c;
+  background: #080d19;
   color: #ffffff;
   font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
+  overflow-x: hidden;
 }
 
-.container {
+.navbar {
   width: 100%;
-  max-width: 700px;
-  padding: 55px 35px;
-  background: rgba(23, 34, 56, 0.85);
-  border: 1px solid rgba(96, 165, 250, 0.25);
-  border-radius: 24px;
-  text-align: center;
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(8, 13, 25, 0.9);
+  border-bottom: 1px solid #1e293b;
+  position: sticky;
+  top: 0;
+  z-index: 100;
   backdrop-filter: blur(15px);
-  animation: appear 0.7s ease;
 }
 
-h1 {
-  font-size: 58px;
-  margin-bottom: 10px;
-  color: #60a5fa;
-  letter-spacing: -2px;
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
-p {
+.logo span {
+  color: #3b82f6;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
   color: #aab8cc;
-  font-size: 17px;
-  line-height: 1.6;
+  text-decoration: none;
+  transition: 0.3s;
 }
 
-h2 {
-  margin-top: 45px;
+.nav-links a:hover {
+  color: #60a5fa;
+}
+
+.hero {
+  min-height: 570px;
+  padding: 100px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  background:
+    radial-gradient(circle at 75% 40%, #153b80 0%, transparent 35%),
+    #080d19;
+}
+
+.hero-content {
+  max-width: 650px;
+  animation: appear 0.8s ease;
+}
+
+.tag {
+  display: inline-block;
+  color: #60a5fa;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.1;
+  letter-spacing: -3px;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: #3b82f6;
+}
+
+.hero p {
+  color: #94a3b8;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.main-button {
+  display: inline-block;
+  padding: 17px 28px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.25);
+}
+
+.main-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(37, 99, 235, 0.4);
+}
+
+.hero-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-circle {
+  width: 220px;
+  height: 220px;
+  border: 1px solid #2563eb;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 90px;
+  background: rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 80px rgba(37, 99, 235, 0.2);
+  animation: float 4s ease-in-out infinite;
+}
+
+.devices {
+  padding: 100px 10%;
+  text-align: center;
+  background: #0c1424;
+}
+
+.devices h2,
+.about h2 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.devices > p,
+.about p {
+  color: #94a3b8;
+  line-height: 1.8;
+}
+
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 850px;
+  margin: 55px auto 30px;
+}
+
+.device-card {
+  background: linear-gradient(145deg, #17243b, #101a2d);
+  border: 1px solid #263b5c;
+  border-radius: 20px;
+  padding: 35px 25px;
+  transition: 0.3s;
+}
+
+.device-card:hover {
+  transform: translateY(-8px);
+  border-color: #3b82f6;
+  box-shadow: 0 15px 40px rgba(37, 99, 235, 0.15);
+}
+
+.device-icon {
+  font-size: 55px;
+  margin-bottom: 20px;
+}
+
+.device-card h3 {
   font-size: 25px;
+  margin-bottom: 12px;
 }
 
-h3 {
-  color: #93c5fd;
-  font-size: 23px;
-  margin-top: 30px;
+.device-card p {
+  color: #94a3b8;
+  line-height: 1.6;
+  margin-bottom: 25px;
 }
 
 button {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: #2563eb;
   color: white;
-  border: 1px solid rgba(147, 197, 253, 0.2);
-  padding: 16px 25px;
-  margin: 10px;
-  border-radius: 12px;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 10px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
-  transition: all 0.25s ease;
+  transition: 0.3s;
 }
 
 button:hover {
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  background: #3b82f6;
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35);
 }
 
-button:active {
-  transform: scale(0.97);
+#result {
+  max-width: 850px;
+  margin: 25px auto;
+}
+
+#result h3 {
+  margin: 20px;
+  color: #60a5fa;
+}
+
+#result p {
+  color: #94a3b8;
+  margin: 15px;
+}
+
+.about {
+  padding: 100px 10%;
+  text-align: center;
+  max-width: 900px;
+  margin: auto;
+}
+
+.about p {
+  font-size: 17px;
+}
+
+footer {
+  padding: 40px 10%;
+  text-align: center;
+  background: #060a13;
+  border-top: 1px solid #1e293b;
+}
+
+footer p {
+  color: #64748b;
+  margin-top: 12px;
+  font-size: 14px;
 }
 
 @keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -88,17 +259,54 @@ button:active {
   }
 }
 
-@media (max-width: 500px) {
-  .container {
-    padding: 35px 18px;
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    padding: 20px 6%;
+    flex-direction: column;
+    gap: 18px;
   }
 
-  h1 {
-    font-size: 45px;
+  .nav-links {
+    gap: 18px;
+    font-size: 14px;
   }
 
-  button {
-    width: 100%;
-    margin: 7px 0;
+  .hero {
+    padding: 75px 7%;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .icon-circle {
+    width: 150px;
+    height: 150px;
+    font-size: 65px;
+  }
+
+  .device-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .devices h2,
+  .about h2 {
+    font-size: 30px;
+  }
+
+  .devices,
+  .about {
+    padding: 75px 7%;
   }
 }
