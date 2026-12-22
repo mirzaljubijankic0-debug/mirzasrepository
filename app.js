@@ -1,6 +1,6 @@
 
 let currentDevice = "Computer";
-
+console.log("TECHFIX APP JS LOADED");
 // ===================================
 // DIAGNOSTICS
 // ===================================
